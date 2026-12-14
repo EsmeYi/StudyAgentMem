@@ -1,0 +1,181 @@
+{
+ "itertools.chain": [
+  "iterables"
+ ],
+ "itertools.compress": [
+  "data",
+  "selectors"
+ ],
+ "itertools.product": [
+  "iterables",
+  "repeat"
+ ],
+ "math.comb": [
+  "k",
+  "n"
+ ],
+ "math.cos": [
+  "x"
+ ],
+ "math.degrees": [
+  "x"
+ ],
+ "math.hypot": [
+  "coordinates"
+ ],
+ "math.log": [
+  "base",
+  "x"
+ ],
+ "math.nextafter": [
+  "x",
+  "y"
+ ],
+ "math.pow": [
+  "x",
+  "y"
+ ],
+ "math.radians": [
+  "x"
+ ],
+ "math.sin": [
+  "x"
+ ],
+ "math.sqrt": [
+  "x"
+ ],
+ "numpy.arange": [
+  "dtype",
+  "like",
+  "start",
+  "step"
+ ],
+ "numpy.argmax": [
+  "a",
+  "axis",
+  "keepdims",
+  "out"
+ ],
+ "numpy.cross": [
+  "a",
+  "axis",
+  "axisa",
+  "axisb",
+  "axisc",
+  "b"
+ ],
+ "numpy.diag": [
+  "k",
+  "v"
+ ],
+ "numpy.full": [
+  "dtype",
+  "fill_value",
+  "like",
+  "order",
+  "shape"
+ ],
+ "numpy.max": [
+  "a",
+  "axis",
+  "initial",
+  "keepdims",
+  "out",
+  "where"
+ ],
+ "numpy.mean": [
+  "a",
+  "axis",
+  "dtype",
+  "keepdims",
+  "out",
+  "where"
+ ],
+ "numpy.split": [
+  "ary",
+  "axis",
+  "indices_or_sections"
+ ],
+ "numpy.sum": [
+  "a",
+  "axis",
+  "dtype",
+  "initial",
+  "keepdims",
+  "out",
+  "where"
+ ],
+ "numpy.zeros": [
+  "dtype",
+  "like",
+  "order",
+  "shape"
+ ],
+ "pandas.DataFrame.eq": [
+  "axis",
+  "level",
+  "other",
+  "self"
+ ],
+ "pandas.DataFrame.head": [
+  "n",
+  "self"
+ ],
+ "pandas.DataFrame.select_dtypes": [
+  "exclude",
+  "include",
+  "self"
+ ],
+ "pandas.concat": [
+  "axis",
+  "copy",
+  "ignore_index",
+  "join",
+  "keys",
+  "levels",
+  "names",
+  "objs",
+  "sort",
+  "verify_integrity"
+ ],
+ "re.findall": [
+  "flags",
+  "pattern",
+  "string"
+ ],
+ "re.fullmatch": [
+  "flags",
+  "pattern",
+  "string"
+ ],
+ "re.match": [
+  "flags",
+  "pattern",
+  "string"
+ ],
+ "re.search": [
+  "flags",
+  "pattern",
+  "string"
+ ],
+ "re.split": [
+  "flags",
+  "maxsplit",
+  "pattern",
+  "string"
+ ],
+ "re.sub": [
+  "count",
+  "flags",
+  "pattern",
+  "repl",
+  "string"
+ ],
+ "re.subn": [
+  "count",
+  "flags",
+  "pattern",
+  "repl",
+  "string"
+ ]
+}

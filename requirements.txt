@@ -1,0 +1,7 @@
+numpy==2.4.4
+scipy==1.17.1
+matplotlib==3.10.9
+reasoning_gym==0.1.25
+# only needed to re-run the experiments:
+google-genai==1.72.0
+openai==2.31.0

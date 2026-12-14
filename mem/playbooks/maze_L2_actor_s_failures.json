@@ -1,0 +1,30 @@
+{
+ "task": "maze",
+ "level": 2,
+ "author": "actor_s",
+ "mode": "failures",
+ "n_train": 40,
+ "n_success": 26,
+ "n_used": 14,
+ "playbook": "* **Use Breadth-First Search (BFS):** Always employ BFS to find the shortest path in a grid, as it explores all reachable cells layer by layer, guaranteeing the minimal step count.\n* **Track Distances:** Systematically label each reachable cell with its distance from the start or store coordinate pairs with their associated step count to ensure you never revisit cells or overlook shorter routes.\n* **Explore Layer by Layer:** Process all possible moves at the current distance before moving to the next distance level; this ensures the first time you reach the goal, you have identified the absolute minimum number of steps.\n* **Avoid Redundancy:** Maintain a \"visited\" set or grid to track explored coordinates, preventing redundant backtracking and ensuring efficient traversal.\n* **Systematic Expansion:** Expand outward from the start point in all valid directions (up, down, left, right) to ensure no potential path is missed.",
+ "insights": [
+  "- To find the shortest path in a grid, perform a breadth-first search by exploring all reachable cells layer by layer until the goal is reached. This systematic approach ensures that the first time you encounter the target, you have identified the path with the minimum number of steps.",
+  "- To solve maze navigation puzzles efficiently, perform a Breadth-First Search (BFS) by systematically mapping all reachable cells layer by layer from the start. This approach guarantees the shortest path by ensuring you identify the minimum number of steps required to reach the goal without needing to backtrack or guess.",
+  "- To find the shortest path in a grid, perform a Breadth-First Search (BFS) by systematically labeling each reachable cell with its distance from the start. This approach guarantees the minimal step count by exploring all possible paths layer by layer, ensuring you never revisit cells or overlook a shorter route.",
+  "- To find the shortest path in a grid, perform a Breadth-First Search (BFS) by systematically exploring all reachable cells layer by layer. This ensures that the first time you reach the goal, you have identified the path with the minimum number of steps.",
+  "- To solve maze navigation puzzles efficiently, perform a Breadth-First Search (BFS) by systematically mapping the grid into coordinate pairs and tracking the shortest distance to each reachable cell. This approach ensures you explore all possible paths layer by layer, guaranteeing the discovery of the minimal step count without redundant backtracking.",
+  "- To find the shortest path in a grid, perform a breadth-first search by systematically exploring all reachable cells layer by layer. This approach ensures that the first time you reach the goal, you have identified the path with the minimum number of steps.",
+  "- To find the shortest path in a grid, perform a breadth-first search by systematically labeling each reachable cell with its distance from the start. This approach ensures you explore all possible paths layer by layer, guaranteeing that the first time you reach the goal, you have identified the minimal number of steps.",
+  "- To find the shortest path in a grid, employ a Breadth-First Search (BFS) by exploring all reachable cells layer by layer. This systematic approach ensures that the first time you reach the goal, you have identified the minimum number of steps required.",
+  "- To solve grid-based navigation puzzles efficiently, perform a Breadth-First Search (BFS) by systematically mapping the distance from the start to each reachable cell layer by layer. This approach guarantees the shortest path by ensuring you explore all possible moves at the current distance before moving to the next, effectively preventing the oversight of shorter routes.",
+  "- To find the shortest path in a grid, perform a Breadth-First Search by systematically exploring all reachable neighbors layer by layer. This ensures that the first time you reach the goal, you have identified the path with the minimum number of steps.",
+  "- To solve maze navigation puzzles efficiently, perform a Breadth-First Search by systematically expanding outward from the start point layer by layer. This approach guarantees the shortest path by ensuring you reach the goal in the minimum number of steps without needing to backtrack or guess.",
+  "- To solve maze navigation puzzles efficiently, perform a Breadth-First Search (BFS) by systematically labeling each reachable cell with its minimum distance from the start. This approach guarantees the shortest path by exploring all possible directions layer by layer, ensuring you never revisit cells or waste steps on suboptimal routes.",
+  "- To solve maze navigation puzzles efficiently, perform a Breadth-First Search (BFS) by systematically tracking the distance from the start to each reachable cell layer by layer. This approach guarantees the shortest path by ensuring you explore all possible moves at each step distance before moving further away from the start.",
+  "- To find the shortest path in a grid, employ a Breadth-First Search (BFS) by systematically exploring all reachable cells layer by layer. This approach guarantees the minimal step count because it identifies the shortest distance to every reachable point before moving further away from the start."
+ ],
+ "tokens": {
+  "solve_out": 41839,
+  "distill_out": 776
+ }
+}
