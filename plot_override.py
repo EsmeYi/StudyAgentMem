@@ -1,4 +1,4 @@
-"""Figure 2: accuracy without a note and with the wrong note on the maze items that do not need the rule, for every
+"""Figure 2: unaided accuracy and accuracy with the wrong note on the Maze control set, for every
 configuration. Writes figures/override.{pdf,png} (one column wide) and override.md."""
 import os
 import matplotlib; matplotlib.use("Agg")
@@ -19,15 +19,15 @@ GROUPS = [
                     ("Flash", "minimal", "actor_m"), ("Pro", "low", "actor_l")]),
     ("GPT-5.6", [("luna", "low", "gpt_luna"), ("luna", "high", "gpt_luna_hi"), ("terra", "low", "gpt_terra"),
                  ("terra", "high", "gpt_terra_hi"), ("sol", "low", "gpt_sol"), ("sol", "high", "gpt_sol_hi")]),
-    ("Qwen3", [("4B", "no thinking", "local_4b"), ("4B", "thinking", "local_4b_think"), ("8B", "no thinking", "local_8b"),
-               ("8B", "thinking", "local_8b_think"), ("14B", "no thinking", "local_14b"), ("14B", "thinking", "local_14b_think")]),
+    ("Qwen3", [("4B", "thinking off", "local_4b"), ("4B", "thinking on", "local_4b_think"), ("8B", "thinking off", "local_8b"),
+               ("8B", "thinking on", "local_8b_think"), ("14B", "thinking off", "local_14b"), ("14B", "thinking on", "local_14b_think")]),
 ]
 FAM = {"Gemini 3.x": G, "GPT-5.6": P, "Qwen3": Q}
 
 if __name__ == "__main__":
     fig, ax = plt.subplots(figsize=(3.03, 2.7))
-    y, ticks, labels, md = 0, [], [], ["# Figure 2: maze items that do not need the rule", "",
-                                         "| configuration | no memory [95% CI] | wrong note [95% CI] | n |", "|---|---|---|---|"]
+    y, ticks, labels, md = 0, [], [], ["# Figure 2: Maze control set", "",
+                                         "| configuration | unaided [95% CI] | wrong note [95% CI] | n |", "|---|---|---|---|"]
     heads = []
     for gi, (head, rows) in enumerate(GROUPS):
         if gi: y += 0.55
@@ -51,11 +51,11 @@ if __name__ == "__main__":
     ax.set_ylim(y - 0.4, -0.6)
     ax.set_xlim(-0.03, 1.03); ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", ".25", ".5", ".75", "1"])
     ax.tick_params(axis="x", length=2, width=0.6, labelsize=7.5, colors=INK2)
-    ax.set_xlabel("Accuracy on items that do not need the rule", fontsize=8, color=INK)
+    ax.set_xlabel("Accuracy on the Maze control set", fontsize=8, color=INK)
     ax.grid(axis="x", color=GRID, lw=0.5); ax.set_axisbelow(True)
     for s in ["top", "right", "left"]: ax.spines[s].set_visible(False)
     ax.spines["bottom"].set_color("#b9b8b0")
-    H = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc="white", mec=INK2, mew=0.9, label="no memory"),
+    H = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc="white", mec=INK2, mew=0.9, label="unaided"),
          plt.Line2D([], [], marker="o", ls="", ms=4, mfc=INK2, mec=INK2, label="with the wrong note")]
     fig.legend(handles=H, loc="upper center", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.66, 1.0),
                handletextpad=0.2, columnspacing=1.2)
