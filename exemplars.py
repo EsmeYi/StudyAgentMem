@@ -1,4 +1,4 @@
-"""Preliminary study: pool of worked examples and retrieval. Pool = solutions the weak actor got right on training puzzles (seed 1000+level), with full reasoning.
+"""Preliminary study: pool of worked examples and retrieval. Pool = solutions Gemini 3.1 Flash-Lite got right on training puzzles (seed 1000+level), with full reasoning.
 E_near = the k most similar examples from the pool; E_rand = k random examples (controls for the presence of examples)."""
 import json
 import os

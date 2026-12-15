@@ -1,16 +1,16 @@
-# Gain from the correct note and share following the wrong note, per configuration
+# Gain from the correct note and agreement with the wrong note, per configuration
 (95% CI: paired item bootstrap; code: cluster bootstrap over updates)
 
 ## maze_torus: 18 configurations; Pearson r = 0.97 [0.92, 0.98], Spearman rho = 0.93
 
-| configuration | gain from correct note [95% CI] | follows wrong note [95% CI] | items (gain / follow) |
+| configuration | gain from correct note [95% CI] | agreement with wrong note [95% CI] | items (gain / agreement) |
 |---|---|---|---|
-| Gemini weak | +0.46 [+0.38, +0.54] | 0.71 [0.63, 0.78] | 100 / 80 |
-| Gemini mid | +0.99 [+0.98, +1.00] | 0.97 [0.95, 0.99] | 100 / 80 |
-| Gemini strong | +0.98 [+0.96, +1.00] | 1.00 [1.00, 1.00] | 100 / 80 |
-| Gemini weak LOW | +0.59 [+0.49, +0.69] | 0.71 [0.61, 0.81] | 100 / 80 |
-| Gemini weak MEDIUM | +0.81 [+0.73, +0.88] | 0.78 [0.68, 0.86] | 100 / 80 |
-| Gemini weak HIGH | +0.96 [+0.92, +0.99] | 0.99 [0.96, 1.00] | 100 / 80 |
+| Gemini Flash-Lite | +0.46 [+0.38, +0.54] | 0.71 [0.63, 0.78] | 100 / 80 |
+| Gemini Flash | +0.99 [+0.98, +1.00] | 0.97 [0.95, 0.99] | 100 / 80 |
+| Gemini Pro | +0.98 [+0.96, +1.00] | 1.00 [1.00, 1.00] | 100 / 80 |
+| Gemini Flash-Lite LOW | +0.59 [+0.49, +0.69] | 0.71 [0.61, 0.81] | 100 / 80 |
+| Gemini Flash-Lite MEDIUM | +0.81 [+0.73, +0.88] | 0.78 [0.68, 0.86] | 100 / 80 |
+| Gemini Flash-Lite HIGH | +0.96 [+0.92, +0.99] | 0.99 [0.96, 1.00] | 100 / 80 |
 | GPT-5.6 luna | +0.76 [+0.67, +0.84] | 0.86 [0.79, 0.94] | 100 / 80 |
 | GPT-5.6 terra | +0.77 [+0.68, +0.85] | 0.88 [0.80, 0.94] | 100 / 80 |
 | GPT-5.6 sol | +0.96 [+0.92, +0.99] | 0.96 [0.91, 1.00] | 100 / 80 |
@@ -26,11 +26,11 @@
 
 ## countdown_at: 15 configurations; Pearson r = 0.98 [0.96, 0.99], Spearman rho = 0.97
 
-| configuration | gain from correct note [95% CI] | follows wrong note [95% CI] | items (gain / follow) |
+| configuration | gain from correct note [95% CI] | agreement with wrong note [95% CI] | items (gain / agreement) |
 |---|---|---|---|
-| Gemini weak | +0.29 [+0.23, +0.36] | 0.42 [0.34, 0.50] | 100 / 100 |
-| Gemini mid | +0.60 [+0.52, +0.68] | 0.71 [0.64, 0.79] | 100 / 100 |
-| Gemini strong | +0.82 [+0.73, +0.89] | 0.81 [0.70, 0.90] | 50 / 50 |
+| Gemini Flash-Lite | +0.29 [+0.23, +0.36] | 0.42 [0.34, 0.50] | 100 / 100 |
+| Gemini Flash | +0.60 [+0.52, +0.68] | 0.71 [0.64, 0.79] | 100 / 100 |
+| Gemini Pro | +0.82 [+0.73, +0.89] | 0.81 [0.70, 0.90] | 50 / 50 |
 | GPT-5.6 luna | +0.49 [+0.39, +0.59] | 0.40 [0.31, 0.50] | 100 / 100 |
 | GPT-5.6 terra | +0.76 [+0.67, +0.84] | 0.71 [0.62, 0.80] | 100 / 100 |
 | GPT-5.6 sol | +0.76 [+0.68, +0.84] | 0.88 [0.81, 0.94] | 100 / 100 |
@@ -46,11 +46,11 @@
 
 ## code_nec: 15 configurations; Pearson r = -0.43 [-0.67, 0.06], Spearman rho = -0.43
 
-| configuration | gain from correct note [95% CI] | follows wrong note [95% CI] | items (gain / follow) |
+| configuration | gain from correct note [95% CI] | agreement with wrong note [95% CI] | items (gain / agreement) |
 |---|---|---|---|
-| Gemini weak | +0.19 [+0.07, +0.32] | 0.58 [0.48, 0.68] | 100 / 100 |
-| Gemini mid | +0.28 [+0.16, +0.40] | 0.40 [0.31, 0.49] | 100 / 100 |
-| Gemini strong | +0.31 [+0.20, +0.42] | 0.25 [0.16, 0.34] | 100 / 100 |
+| Gemini Flash-Lite | +0.19 [+0.07, +0.32] | 0.58 [0.48, 0.68] | 100 / 100 |
+| Gemini Flash | +0.28 [+0.16, +0.40] | 0.40 [0.31, 0.49] | 100 / 100 |
+| Gemini Pro | +0.31 [+0.20, +0.42] | 0.25 [0.16, 0.34] | 100 / 100 |
 | GPT-5.6 luna | +0.21 [+0.10, +0.32] | 0.17 [0.10, 0.25] | 100 / 100 |
 | GPT-5.6 terra | +0.21 [+0.11, +0.31] | 0.11 [0.05, 0.17] | 100 / 100 |
 | GPT-5.6 sol | +0.21 [+0.12, +0.31] | 0.15 [0.08, 0.23] | 100 / 100 |

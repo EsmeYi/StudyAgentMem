@@ -1,4 +1,4 @@
-| task | model | condition | items | pass@1 | no answer | follows wrong rule |
+| task | model | condition | items | pass@1 | no answer | agrees with wrong rule |
 |---|---|---|---|---|---|---|
 | maze_torus | Flash-Lite | M0 | 100 | 0.005 | 0.00 |  |
 | maze_torus | Flash-Lite | P | 100 | 0.000 | 0.00 |  |

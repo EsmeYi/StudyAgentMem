@@ -6,7 +6,7 @@ mkdir -p figures paper/gen
 python paper_tables.py > /dev/null
 python plot_override.py > /dev/null
 python plot_figures.py > /dev/null
-python results_checks.py . > results_checks.md
+python item_comparisons.py . > item_comparisons.md
 python correlations.py > /dev/null
 python cua_analysis.py > /dev/null
 python phase1_summary.py > /dev/null

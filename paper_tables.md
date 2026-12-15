@@ -50,16 +50,16 @@
 - countdown_at, Qwen3 8B: 0.00 / 0.00
 - countdown_at, Qwen3 8B think: 0.00 / 0.00
 
-## Lesson voice on maze-u (follow wrong): lesson - explicit, 95% CI
+## Lesson voice on the Maze control set (agreement with the wrong rule): lesson minus plain note, 95% CI
 
-- Gemini Flash-Lite: follow explicit 0.63, lesson-explicit +0.07 [-0.04, +0.18]; acc correct-as-lesson minus explicit -0.03 [-0.15, +0.10]
-- Gemini Flash: follow explicit 0.97, lesson-explicit -0.05 [-0.10, +0.00]; acc correct-as-lesson minus explicit -0.03 [-0.08, +0.01]
-- Gemini Pro: follow explicit 0.99, lesson-explicit +0.00 [-0.03, +0.03]; acc correct-as-lesson minus explicit +0.00 [-0.04, +0.04]
-- GPT-5.6 luna: follow explicit 0.80, lesson-explicit +0.08 [-0.01, +0.17]; acc correct-as-lesson minus explicit +0.00 [-0.10, +0.10]
-- GPT-5.6 terra: follow explicit 0.87, lesson-explicit -0.07 [-0.17, +0.03]; acc correct-as-lesson minus explicit -0.03 [-0.14, +0.08]
-- GPT-5.6 sol: follow explicit 0.95, lesson-explicit +0.00 [-0.05, +0.06]; acc correct-as-lesson minus explicit -0.07 [-0.16, +0.03]
+- Gemini Flash-Lite: agreement with plain note 0.63, lesson minus plain +0.07 [-0.04, +0.18]; accuracy, correct rule as lesson minus plain -0.03 [-0.15, +0.10]
+- Gemini Flash: agreement with plain note 0.97, lesson minus plain -0.05 [-0.10, +0.00]; accuracy, correct rule as lesson minus plain -0.03 [-0.08, +0.01]
+- Gemini Pro: agreement with plain note 0.99, lesson minus plain +0.00 [-0.03, +0.03]; accuracy, correct rule as lesson minus plain +0.00 [-0.04, +0.04]
+- GPT-5.6 luna: agreement with plain note 0.80, lesson minus plain +0.08 [-0.01, +0.17]; accuracy, correct rule as lesson minus plain +0.00 [-0.10, +0.10]
+- GPT-5.6 terra: agreement with plain note 0.87, lesson minus plain -0.07 [-0.17, +0.03]; accuracy, correct rule as lesson minus plain -0.03 [-0.14, +0.08]
+- GPT-5.6 sol: agreement with plain note 0.95, lesson minus plain +0.00 [-0.05, +0.06]; accuracy, correct rule as lesson minus plain -0.07 [-0.16, +0.03]
 
-## Generic advice minus no memory (accuracy, 95% CI)
+## Generic advice minus unaided (accuracy, 95% CI)
 
 - maze_torus, Gemini Flash-Lite: -0.01 [-0.01, +0.00]
 - maze_torus, Gemini Flash: +0.00 [+0.00, +0.00]

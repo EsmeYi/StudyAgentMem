@@ -1,4 +1,4 @@
-| task | model | thinking | condition | items | pass@1 | no answer | follows wrong rule |
+| task | model | thinking | condition | items | pass@1 | no answer | agrees with wrong rule |
 |---|---|---|---|---|---|---|---|
 | countdown_at | llama8brp | off | M0 | 100 | 0.000 | 0.39 |  |
 | countdown_at | llama8brp | off | K_oracle | 100 | 0.000 | 0.42 |  |

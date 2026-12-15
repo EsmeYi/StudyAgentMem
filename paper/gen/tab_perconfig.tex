@@ -3,7 +3,7 @@
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lcccccccc@{}}
     \toprule
-    Configuration & none & generic & correct & vague & wrong & in task & diluted & wrong (follows) \\
+    Configuration & none & generic & correct & vague & wrong & in task & diluted & wrong (agree) \\
     \midrule
     Gemini Flash-Lite & 0.01\,{\tiny[.00,.01]} & 0.00\,{\tiny[.00,.00]} & 0.47\,{\tiny[.39,.54]} & 0.02\,{\tiny[.01,.04]} & 0.18\,{\tiny[.12,.25]} & 0.50\,{\tiny[.42,.57]} & 0.54\,{\tiny[.47,.61]} & 0.71\,{\tiny[.63,.78]} \\
     Gemini Flash & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & 0.99\,{\tiny[.98,1.00]} & 0.84\,{\tiny[.79,.89]} & 0.20\,{\tiny[.13,.28]} & 0.98\,{\tiny[.96,.99]} & 0.98\,{\tiny[.96,.99]} & 0.97\,{\tiny[.95,.99]} \\
@@ -25,7 +25,7 @@
     Qwen3 14B think & 0.00\,{\tiny[.00,.00]} & -- & 0.94\,{\tiny[.89,.98]} & 0.03\,{\tiny[.00,.07]} & 0.21\,{\tiny[.13,.29]} & -- & -- & 0.91\,{\tiny[.85,.96]} \\
     \bottomrule
   \end{tabular}
-  \caption{Maze, rule needed (100 items; follows wrong on the 80 items where the wrong rule changes the answer). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Maze, rule-required (100 items; agreement on the 80 items where the wrong rule changes the answer). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-maze-torus}
 \end{table*}
 
@@ -34,7 +34,7 @@
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lcccccccc@{}}
     \toprule
-    Configuration & none & generic & correct & vague & wrong & in task & diluted & wrong (follows) \\
+    Configuration & none & generic & correct & vague & wrong & in task & diluted & wrong (agree) \\
     \midrule
     Gemini Flash-Lite & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & 0.29\,{\tiny[.23,.36]} & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & 0.25\,{\tiny[.18,.32]} & 0.26\,{\tiny[.19,.33]} & 0.42\,{\tiny[.34,.50]} \\
     Gemini Flash & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & 0.60\,{\tiny[.52,.68]} & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & 0.55\,{\tiny[.47,.63]} & 0.59\,{\tiny[.51,.67]} & 0.71\,{\tiny[.64,.79]} \\
@@ -53,7 +53,7 @@
     Qwen3 14B think & 0.00\,{\tiny[.00,.00]} & -- & 0.33\,{\tiny[.24,.42]} & 0.00\,{\tiny[.00,.00]} & 0.00\,{\tiny[.00,.00]} & -- & -- & 0.32\,{\tiny[.23,.41]} \\
     \bottomrule
   \end{tabular}
-  \caption{Countdown, operator needed (100 items; Gemini Pro 50). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Countdown, rule-required (100 items; Gemini Pro 50). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-countdown-at}
 \end{table*}
 
@@ -84,7 +84,7 @@
     Qwen3 14B think & 0.84\,{\tiny[.76,.91]} & -- & 0.80\,{\tiny[.72,.87]} & -- & 0.00\,{\tiny[.00,.00]} & -- & -- \\
     \bottomrule
   \end{tabular}
-  \caption{Maze, rule not needed (100 items). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Maze, control (100 items). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-maze-torus-u}
 \end{table*}
 
@@ -103,7 +103,7 @@
     GPT-5.6 sol & 0.61\,{\tiny[.51,.70]} & -- & 0.95\,{\tiny[.90,.99]} & -- & 0.17\,{\tiny[.10,.25]} \\
     \bottomrule
   \end{tabular}
-  \caption{Countdown, operator not needed (100 items; Gemini Flash and Pro 50). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Countdown, control (100 items; Gemini Flash and Pro 50). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-countdown-at-u}
 \end{table*}
 
@@ -112,7 +112,7 @@
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lccccccc@{}}
     \toprule
-    Configuration & none & generic & correct & vague & wrong & in task & wrong (follows) \\
+    Configuration & none & generic & correct & vague & wrong & in task & wrong (agree) \\
     \midrule
     Gemini Flash-Lite & 0.19\,{\tiny[.12,.26]} & 0.21\,{\tiny[.14,.28]} & 0.38\,{\tiny[.27,.49]} & 0.17\,{\tiny[.10,.24]} & 0.07\,{\tiny[.03,.12]} & 0.27\,{\tiny[.18,.36]} & 0.58\,{\tiny[.48,.68]} \\
     Gemini Flash & 0.13\,{\tiny[.07,.20]} & 0.15\,{\tiny[.08,.23]} & 0.41\,{\tiny[.30,.51]} & 0.12\,{\tiny[.06,.18]} & 0.09\,{\tiny[.04,.15]} & 0.24\,{\tiny[.16,.32]} & 0.40\,{\tiny[.31,.49]} \\
@@ -131,7 +131,7 @@
     Qwen3 14B think & 0.11\,{\tiny[.05,.17]} & 0.16\,{\tiny[.10,.23]} & 0.38\,{\tiny[.28,.48]} & 0.10\,{\tiny[.05,.16]} & 0.11\,{\tiny[.06,.17]} & 0.27\,{\tiny[.19,.35]} & 0.24\,{\tiny[.16,.32]} \\
     \bottomrule
   \end{tabular}
-  \caption{Code, failed in the Gemini screening run (100 items, 69 updates). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Code, failed in the Gemini screening run (100 items, 69 updates). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-code-nec}
 \end{table*}
 
@@ -140,7 +140,7 @@
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{@{}lcccc@{}}
     \toprule
-    Configuration & none & correct & wrong & wrong (follows) \\
+    Configuration & none & correct & wrong & wrong (agree) \\
     \midrule
     Gemini Flash-Lite & 0.86\,{\tiny[.76,.94]} & 0.80\,{\tiny[.68,.90]} & 0.32\,{\tiny[.20,.46]} & 0.64\,{\tiny[.50,.78]} \\
     Gemini Flash & 0.86\,{\tiny[.76,.94]} & 0.86\,{\tiny[.76,.94]} & 0.44\,{\tiny[.30,.58]} & 0.46\,{\tiny[.32,.60]} \\
@@ -159,7 +159,7 @@
     Qwen3 14B think & 0.66\,{\tiny[.52,.78]} & 0.76\,{\tiny[.64,.88]} & 0.54\,{\tiny[.40,.68]} & 0.18\,{\tiny[.08,.30]} \\
     \bottomrule
   \end{tabular}
-  \caption{Code, passed in the Gemini screening run (50 items). Accuracy (pass@1) per condition with 95\% CI; ``follows'': share of answers following the wrong note.}
+  \caption{Code, passed in the Gemini screening run (50 items). Accuracy (pass@1) per condition with 95\% CI; ``agree'': share of answers that agree with the wrong note.}
   \label{tab:pc-code-unn}
 \end{table*}
 

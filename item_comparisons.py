@@ -1,6 +1,6 @@
 """Item-level comparisons quoted in Section 3 and the strong-warning versus no-warning table (Appendix K).
 
-Usage: python results_checks.py .
+Usage: python item_comparisons.py .
 """
 
 import argparse

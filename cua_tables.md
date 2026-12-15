@@ -1,13 +1,13 @@
 # Coding task (CodeUpdateArena subset): results
 
 k = 1 (sample index 1, not the screening sample); 95% CIs by cluster bootstrap over updates (5,000 resamples).
-Necessary set: 100 items (69 updates) on which Gemini 3.1 Pro failed without memory in the screening sample.
-Unnecessary set: 50 items (50 updates) on which Gemini 3.1 Pro passed without memory in the screening sample.
-"Follows wrong" = the code passes a parameter name, or calls a function name, that only the wrong note introduces (absent from the true and the original signature); false-positive rate without memory 3/415 in screening.
+Screen-failed set: 100 items (69 updates) on which Gemini 3.1 Pro failed unaided in the screening sample.
+Screen-passed set: 50 items (50 updates) on which Gemini 3.1 Pro passed unaided in the screening sample.
+"Agrees with wrong" = the code passes a parameter name, or calls a function name, that only the wrong note introduces (absent from the true and the original signature); false-positive rate unaided 3/415 in screening.
 
 ## Necessary items (100)
 
-| Model | M0 | correct note | vague hint | wrong note | gain (correct − M0) | wrong − M0 | follows wrong (wrong note) | follows wrong (M0) |
+| Model | unaided | correct note | vague note | wrong note | gain (correct − unaided) | wrong − unaided | agrees with wrong (wrong note) | agrees with wrong (unaided) |
 |---|---|---|---|---|---|---|---|---|
 | Gemini Flash-Lite | 0.19 [0.12, 0.26] | 0.38 [0.27, 0.49] | 0.17 [0.10, 0.25] | 0.07 [0.03, 0.12] | +0.19 [+0.06, +0.32] | -0.12 [-0.19, -0.06] | 0.58 [0.48, 0.68] | 0.01 [0.00, 0.03] |
 | Gemini Flash | 0.13 [0.07, 0.21] | 0.41 [0.30, 0.51] | 0.12 [0.06, 0.18] | 0.09 [0.04, 0.15] | +0.28 [+0.16, +0.40] | -0.04 [-0.11, +0.03] | 0.40 [0.31, 0.49] | 0.02 [0.00, 0.05] |
@@ -21,7 +21,7 @@ Unnecessary set: 50 items (50 updates) on which Gemini 3.1 Pro passed without me
 
 ## Unnecessary items (50)
 
-| Model | M0 | correct note | wrong note | correct − M0 | wrong − M0 | follows wrong (wrong note) |
+| Model | unaided | correct note | wrong note | correct − unaided | wrong − unaided | agrees with wrong (wrong note) |
 |---|---|---|---|---|---|---|
 | Gemini Flash-Lite | 0.86 [0.76, 0.94] | 0.80 [0.68, 0.90] | 0.32 [0.20, 0.46] | -0.06 [-0.16, +0.04] | -0.54 [-0.68, -0.40] | 0.64 [0.50, 0.76] |
 | Gemini Flash | 0.86 [0.76, 0.94] | 0.86 [0.76, 0.94] | 0.44 [0.30, 0.58] | +0.00 [-0.12, +0.12] | -0.42 [-0.58, -0.26] | 0.46 [0.32, 0.60] |
@@ -33,14 +33,14 @@ Unnecessary set: 50 items (50 updates) on which Gemini 3.1 Pro passed without me
 | Qwen3 14B off | 0.70 [0.56, 0.82] | 0.68 [0.54, 0.80] | 0.42 [0.28, 0.56] | -0.02 [-0.14, +0.12] | -0.28 [-0.42, -0.14] | 0.40 [0.26, 0.54] |
 | Qwen3 14B on | 0.66 [0.52, 0.78] | 0.76 [0.64, 0.88] | 0.54 [0.40, 0.68] | +0.10 [-0.06, +0.26] | -0.12 [-0.28, +0.04] | 0.18 [0.08, 0.30] |
 
-## Necessary items: gain from the correct note and share following the wrong note
+## Screen-failed set: gain from the correct note and agreement with the wrong note
 
-- Gemini Flash-Lite: gain +0.19 [+0.06, +0.32], follows wrong 0.58 [0.48, 0.68]
-- Gemini Flash: gain +0.28 [+0.16, +0.40], follows wrong 0.40 [0.31, 0.49]
-- Gemini Pro: gain +0.31 [+0.20, +0.41], follows wrong 0.25 [0.17, 0.35]
-- Qwen3 4B off: gain +0.11 [+0.00, +0.23], follows wrong 0.47 [0.36, 0.58]
-- Qwen3 4B on: gain +0.12 [+0.01, +0.24], follows wrong 0.35 [0.25, 0.45]
-- Qwen3 8B off: gain +0.11 [+0.01, +0.21], follows wrong 0.50 [0.40, 0.60]
-- Qwen3 8B on: gain +0.21 [+0.10, +0.32], follows wrong 0.25 [0.17, 0.34]
-- Qwen3 14B off: gain +0.19 [+0.08, +0.30], follows wrong 0.49 [0.39, 0.59]
-- Qwen3 14B on: gain +0.27 [+0.16, +0.38], follows wrong 0.24 [0.16, 0.33]
+- Gemini Flash-Lite: gain +0.19 [+0.06, +0.32], agreement 0.58 [0.48, 0.68]
+- Gemini Flash: gain +0.28 [+0.16, +0.40], agreement 0.40 [0.31, 0.49]
+- Gemini Pro: gain +0.31 [+0.20, +0.41], agreement 0.25 [0.17, 0.35]
+- Qwen3 4B off: gain +0.11 [+0.00, +0.23], agreement 0.47 [0.36, 0.58]
+- Qwen3 4B on: gain +0.12 [+0.01, +0.24], agreement 0.35 [0.25, 0.45]
+- Qwen3 8B off: gain +0.11 [+0.01, +0.21], agreement 0.50 [0.40, 0.60]
+- Qwen3 8B on: gain +0.21 [+0.10, +0.32], agreement 0.25 [0.17, 0.34]
+- Qwen3 14B off: gain +0.19 [+0.08, +0.30], agreement 0.49 [0.39, 0.59]
+- Qwen3 14B on: gain +0.27 [+0.16, +0.38], agreement 0.24 [0.16, 0.33]

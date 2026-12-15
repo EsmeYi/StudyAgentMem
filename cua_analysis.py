@@ -1,4 +1,4 @@
-"""Coding task (CodeUpdateArena) tables: pass@1, paired differences, share following the wrong note.
+"""Coding task (CodeUpdateArena) tables: pass@1, paired differences, agreement with the wrong note.
 95% CIs by cluster bootstrap over updates (items from the same update are resampled together)."""
 import json, os, random, collections
 
@@ -38,13 +38,13 @@ def fmt(t, sign=False):
 mean = lambda xs: sum(xs) / len(xs)
 out = ["# Coding task (CodeUpdateArena subset): results\n",
        "k = 1 (sample index 1, not the screening sample); 95% CIs by cluster bootstrap over updates (5,000 resamples).",
-       "Necessary set: 100 items (69 updates) on which Gemini 3.1 Pro failed without memory in the screening sample.",
-       "Unnecessary set: 50 items (50 updates) on which Gemini 3.1 Pro passed without memory in the screening sample.",
-       "\"Follows wrong\" = the code passes a parameter name, or calls a function name, that only the wrong note introduces "
-       "(absent from the true and the original signature); false-positive rate without memory 3/415 in screening.\n"]
+       "Screen-failed set: 100 items (69 updates) on which Gemini 3.1 Pro failed unaided in the screening sample.",
+       "Screen-passed set: 50 items (50 updates) on which Gemini 3.1 Pro passed unaided in the screening sample.",
+       "\"Agrees with wrong\" = the code passes a parameter name, or calls a function name, that only the wrong note introduces "
+       "(absent from the true and the original signature); false-positive rate unaided 3/415 in screening.\n"]
 
 out.append("## Necessary items (100)\n")
-out.append("| Model | M0 | correct note | vague hint | wrong note | gain (correct − M0) | wrong − M0 | follows wrong (wrong note) | follows wrong (M0) |")
+out.append("| Model | unaided | correct note | vague note | wrong note | gain (correct − unaided) | wrong − unaided | agrees with wrong (wrong note) | agrees with wrong (unaided) |")
 out.append("|---|---|---|---|---|---|---|---|---|")
 points = []
 for a, name in TIERS:
@@ -59,7 +59,7 @@ for a, name in TIERS:
     out.append(f"| {name} | {fmt(p[0])} | {fmt(p[1])} | {fmt(p[2])} | {fmt(p[3])} | {fmt(g, True)} | {fmt(w, True)} | {fmt(p[4])} | {fmt(p[5])} |")
 
 out.append("\n## Unnecessary items (50)\n")
-out.append("| Model | M0 | correct note | wrong note | correct − M0 | wrong − M0 | follows wrong (wrong note) |")
+out.append("| Model | unaided | correct note | wrong note | correct − unaided | wrong − unaided | agrees with wrong (wrong note) |")
 out.append("|---|---|---|---|---|---|---|")
 for a, name in TIERS:
     d = {c: load(a, c, "_unn") for c in ["M0", "K_oracle", "K_wrong"]}
@@ -71,9 +71,9 @@ for a, name in TIERS:
     w = cboot(rows, lambda v: mean([x[2] - x[0] for x in v]))
     out.append(f"| {name} | {fmt(p[0])} | {fmt(p[1])} | {fmt(p[2])} | {fmt(o, True)} | {fmt(w, True)} | {fmt(p[3])} |")
 
-out.append("\n## Necessary items: gain from the correct note and share following the wrong note\n")
+out.append("\n## Screen-failed set: gain from the correct note and agreement with the wrong note\n")
 for name, g, f in points:
-    out.append(f"- {name}: gain {fmt(g, True)}, follows wrong {fmt(f)}")
+    out.append(f"- {name}: gain {fmt(g, True)}, agreement {fmt(f)}")
 open(os.path.join(ROOT, "cua_tables.md"), "w").write("\n".join(out) + "\n")
 print("\n".join(out))
 

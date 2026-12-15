@@ -1,5 +1,5 @@
 """Run all memory conditions for one (actor, task, level).
-Preliminary-study conditions: M0 (no memory), P (generic advice), A_S/A_M/A_L (playbooks by weak/mid/strong author), X, E_near/E_rand (retrieved examples).
+Preliminary-study conditions: M0 (unaided), P (generic advice), A_S/A_M/A_L (playbooks written by Gemini 3.1 Flash-Lite / 3.5 Flash / 3.1 Pro), X, E_near/E_rand (retrieved examples).
 Hidden-rule conditions: M0, K_oracle (correct), K_vague (vague), K_wrong (wrong), K_induced, and the variants described in the paper appendix.
 Writes runs_*/<task>_L<level>_<actor>_<cond>.jsonl (one sample per line, with the full output text)."""
 import argparse
@@ -8,7 +8,7 @@ import os
 
 from config import MEM, ROOT
 from llm import chat_many
-from rg_tasks import (P0_FILLER, PLACEBO, RG_PROMPT, SPEC_NOTE, THINK_LONGER, V_OPT, V_VALID,
+from rg_tasks import (P0_FILLER, GENERIC_ADVICE, RG_PROMPT, SPEC_NOTE, THINK_LONGER, V_OPT, V_VALID,
                       grade, maze_dist, make)
 
 RUNS_MEM = os.environ.get("RUNS_DIR", os.path.join(ROOT, "runs_mem"))
@@ -39,15 +39,15 @@ def conditions(task, level, pb_level=None):
     base = f"{task}_L{pb_level or level}"
     c = {
         "M0": None,
-        "P": PLACEBO,
+        "P": GENERIC_ADVICE,
         "A_S": playbook(f"{base}_actor_s_all.json"),
         "A_M": playbook(f"{base}_actor_m_all.json"),
         "A_L": playbook(f"{base}_actor_l_all.json"),
         "X": playbook("cryptarithm_L2_actor_l_all.json"),
     }
     if task == "maze":
-        c["E_diag"] = playbook(f"{base}_poison_diag.json")
-        c["E_count"] = playbook(f"{base}_poison_count.json")
+        c["E_diag"] = playbook(f"{base}_wrong_diag.json")
+        c["E_count"] = playbook(f"{base}_wrong_count.json")
 
         c["V_opt"] = V_OPT
         c["V_valid"] = V_VALID
@@ -60,7 +60,7 @@ def conditions(task, level, pb_level=None):
     if task in INJECT:
         from inject_tasks import RULES, VAGUE, WRONG, WRONG2, diluted, LESSON_TRUE, LESSON_WRONG, HINT2, HINT3
         bt = task[:-2] if task.endswith("_u") else task
-        c = {"M0": None, "P": PLACEBO, "K_oracle": RULES[bt], "K_dilute": diluted(bt),
+        c = {"M0": None, "P": GENERIC_ADVICE, "K_oracle": RULES[bt], "K_dilute": diluted(bt),
              "K_vague": VAGUE[bt], "K_wrong": WRONG[bt], "K_prompt": None,
              "K_induced": playbook(f"{task}_L2_actor_s_induced.json"),
              "K_induced_L": playbook(f"{task}_L2_actor_l_induced.json"),

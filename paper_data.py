@@ -2,7 +2,7 @@
 
 item(task, actor, cond, metric, head) -> {item_id: value} (mean over samples when an item has several).
   task: maze_torus | maze_torus_u | countdown_at | countdown_at_u | code_nec | code_unn | alf_S0 | alf_S1
-  metric: "acc" (pass@1 / success) or "follow" (answer follows the wrong note; hidden-rule necessary items and code)
+  metric: "acc" (pass@1 / success) or "follow" (answer agrees with the wrong note; hidden-rule necessary items and code)
 CIs: paired bootstrap over items (5,000 resamples); for code, cluster bootstrap over updates.
 """
 import json, os, re
@@ -17,8 +17,8 @@ G, P, Q = "Gemini", "GPT-5.6", "Qwen3"
 
 # (family, tier 0/1/2, thinking step 0 = lowest, label, actor key). Thinking step 0 is the default configuration.
 CONFIGS = [
-    (G, 0, 0, "weak", "actor_s"), (G, 1, 0, "mid", "actor_m"), (G, 2, 0, "strong", "actor_l"),
-    (G, 0, 1, "weak LOW", "actor_s_low"), (G, 0, 2, "weak MEDIUM", "actor_s_med"), (G, 0, 3, "weak HIGH", "actor_s_hi"),
+    (G, 0, 0, "Flash-Lite", "actor_s"), (G, 1, 0, "Flash", "actor_m"), (G, 2, 0, "Pro", "actor_l"),
+    (G, 0, 1, "Flash-Lite LOW", "actor_s_low"), (G, 0, 2, "Flash-Lite MEDIUM", "actor_s_med"), (G, 0, 3, "Flash-Lite HIGH", "actor_s_hi"),
     (P, 0, 0, "luna", "gpt_luna"), (P, 1, 0, "terra", "gpt_terra"), (P, 2, 0, "sol", "gpt_sol"),
     (P, 0, 1, "luna high", "gpt_luna_hi"), (P, 1, 1, "terra high", "gpt_terra_hi"), (P, 2, 1, "sol high", "gpt_sol_hi"),
     (Q, 0, 0, "4B", "local_4b"), (Q, 1, 0, "8B", "local_8b"), (Q, 2, 0, "14B", "local_14b"),

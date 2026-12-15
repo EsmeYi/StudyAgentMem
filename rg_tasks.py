@@ -1,4 +1,4 @@
-"""Reasoning Gym task wrappers: difficulty levels, item generation, answer extraction and scoring, and the generic-advice (placebo) text."""
+"""Reasoning Gym task wrappers: difficulty levels, item generation, answer extraction and scoring, and the generic-advice text."""
 import reasoning_gym as rg
 from reasoning_gym.utils import extract_answer
 
@@ -30,7 +30,7 @@ DESCRIPTION = {
 }
 
 
-PLACEBO = """Notes for solving puzzle problems:
+GENERIC_ADVICE = """Notes for solving puzzle problems:
 - Read the problem statement carefully and restate to yourself what is being asked before doing anything else.
 - Identify the given information, the unknowns, and any constraints, and keep track of them as you work.
 - Break the problem into smaller steps and work through them one at a time rather than trying to jump to the answer.
@@ -72,7 +72,7 @@ def disjoint(a_entries, b_entries):
 
 def maze_dist(entry, diagonal=False):
     """Parse a maze problem and compute the shortest path by BFS; diagonal=True allows 8 directions.
-    Used (1) to check that the 4-direction result equals the gold answer and (2) to score following of the diagonal wrong rule."""
+    Used (1) to check that the 4-direction result equals the gold answer and (2) to score agreement with the diagonal wrong rule."""
     import re
     from collections import deque
     q = entry["question"]

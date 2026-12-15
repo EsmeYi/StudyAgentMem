@@ -1,4 +1,4 @@
-| task | model | thinking | condition | items | pass@1 | no answer | follows wrong rule |
+| task | model | thinking | condition | items | pass@1 | no answer | agrees with wrong rule |
 |---|---|---|---|---|---|---|---|
 | countdown_at | 14b | off | M0 | 100 | 0.000 | 0.10 |  |
 | countdown_at | 14b | off | K_oracle | 100 | 0.050 | 0.19 |  |

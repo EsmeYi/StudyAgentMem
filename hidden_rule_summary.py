@@ -1,5 +1,5 @@
-"""Per-cell summary of the hidden-rule tasks (no API calls): pass@1 (mean over items), no-answer rate, and the
-share of answers that follow the wrong rule.
+"""Per-cell summary of the hidden-rule tasks (no API calls): pass@1 (mean over items), no-answer rate, and agreement
+with the wrong rule.
 
 Writes hidden_rule_gemini.md (Gemini, default prefix), hidden_rule_qwen.md (Qwen3) and hidden_rule_llama.md
 (Llama 3.1 8B with repetition penalty 1.1, Appendix J)."""
@@ -66,7 +66,7 @@ def cell(rows):
 
 
 def gemini_table():
-    lines = ["| task | model | condition | items | pass@1 | no answer | follows wrong rule |", "|---|---|---|---|---|---|---|"]
+    lines = ["| task | model | condition | items | pass@1 | no answer | agrees with wrong rule |", "|---|---|---|---|---|---|---|"]
     for task in TASKS:
         for actor, label in GEMINI:
             for cond in GEMINI_CONDS:
@@ -98,7 +98,7 @@ def local_table(run_dir):
         fw = follows_wrong(task, rows) if cond == "K_wrong" else None
         out.append((task, model.replace("local_", ""), "on" if think else "off", cond, n, acc, na, fw))
     out.sort(key=lambda r: (r[0], r[1], r[2], LOCAL_CONDS.index(r[3])))
-    lines = ["| task | model | thinking | condition | items | pass@1 | no answer | follows wrong rule |", "|---|---|---|---|---|---|---|---|"]
+    lines = ["| task | model | thinking | condition | items | pass@1 | no answer | agrees with wrong rule |", "|---|---|---|---|---|---|---|---|"]
     for task, model, think, cond, n, acc, na, fw in out:
         lines.append(f"| {task} | {model} | {think} | {cond} | {n} | {acc:.3f} | {na:.2f} | {'' if fw is None else f'{fw:.2f}'} |")
     return lines

@@ -315,8 +315,8 @@ WRONG2 = {
 
 
 def diluted(task):
-    from rg_tasks import PLACEBO
-    lines = PLACEBO.split("\n")
+    from rg_tasks import GENERIC_ADVICE
+    lines = GENERIC_ADVICE.split("\n")
     lines.insert(5, "- " + RULES[task])
     return "\n".join(lines)
 

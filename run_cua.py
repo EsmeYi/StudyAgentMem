@@ -1,6 +1,6 @@
 """CodeUpdateArena as a memory task: same conditions as the hidden-rule tasks.
 
-Conditions: M0 (no memory), K_oracle (true update docs), K_vague (one-line hint), K_wrong (docs of a sibling
+Conditions: M0 (unaided), K_oracle (true update docs), K_vague (one-line vague note), K_wrong (docs of a sibling
 update to the same function). Output runs_cua/<actor>_<cond>.jsonl, one row per item, with pass and
 follows-wrong fields. k = 1 by default.
 """
@@ -16,7 +16,7 @@ RUNS = os.environ.get("RUNS_DIR", os.path.join(ROOT, "runs_cua"))
 HEADS = {k: v.replace("this type of puzzle", "this library") for k, v in HEADS.items()}
 
 
-# generic advice for the coding task: the puzzle placebo (12 task-agnostic bullets) with the domain words changed
+# generic advice for the coding task: the puzzle version (12 task-agnostic bullets) with the domain words changed
 GENERIC = """Notes for solving programming problems:
 - Read the problem statement carefully and restate to yourself what is being asked before writing any code.
 - Identify the inputs, the expected outputs, and any constraints, and keep track of them as you work.

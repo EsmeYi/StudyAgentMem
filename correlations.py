@@ -1,5 +1,5 @@
-"""Correlation, across model configurations, between the gain from the correct note and the share of answers that
-follow the wrong note (Section 3.2). Pearson r with a 95% CI from 2,000 joint resamples of items; Spearman rho.
+"""Correlation, across model configurations, between the gain from the correct note and agreement with the wrong
+note (Section 3.2). Pearson r with a 95% CI from 2,000 joint resamples of items; Spearman rho.
 Writes correlations.md."""
 import numpy as np
 from paper_data import CONFIGS, item, boot, diff
@@ -41,14 +41,14 @@ def joint_r(pts, sub=None, nb=2000):
 
 
 if __name__ == "__main__":
-    md = ["# Gain from the correct note and share following the wrong note, per configuration",
+    md = ["# Gain from the correct note and agreement with the wrong note, per configuration",
           "(95% CI: paired item bootstrap; code: cluster bootstrap over updates)", ""]
     rob = []
     for task in TASKS:
         pts = points(task)
         r, lo, hi, rho, xs, ys = joint_r(pts)
         md += [f"## {task}: {len(pts)} configurations; Pearson r = {r:.2f} [{lo:.2f}, {hi:.2f}], Spearman rho = {rho:.2f}", "",
-               "| configuration | gain from correct note [95% CI] | follows wrong note [95% CI] | items (gain / follow) |", "|---|---|---|---|"]
+               "| configuration | gain from correct note [95% CI] | agreement with wrong note [95% CI] | items (gain / agreement) |", "|---|---|---|---|"]
         for p in pts:
             fam, tier, th, lab, a = p["cfg"]
             gx = boot(p["g"], task); fy = boot(p["f"], task)
