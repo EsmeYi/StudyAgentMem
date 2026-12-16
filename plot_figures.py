@@ -2,13 +2,12 @@
   figures/wrong_note.pdf  Figure 3: Countdown control set and code screen-passed set, unaided vs wrong note
   figures/capability.pdf  Figure 4: gain from the correct note and agreement with the wrong note, by tier
   figures/hint.pdf        Figure 5: Gemini 3.1 Flash-Lite on rule-required mazes, accuracy by thinking level and note
-  figures/warning.pdf     Figure 6: warning prefixes, change in agreement with the wrong note
+  figures/warning.pdf     Figure 6: agreement with the wrong note under three warning prefixes
 The values behind every mark are written to figures.md. Figure 2 is drawn by plot_override.py."""
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
-from matplotlib.transforms import blended_transform_factory
 from paper_data import CONFIGS, item, boot, diff, G, P, Q
 
 COL = {G: "#2a78d6", P: "#1baf7a", Q: "#eb6834"}
@@ -43,41 +42,53 @@ def highest(fam, tier):
 
 
 # capability figure (full width)
+FAMLAB = {G: "Gemini 3.x", P: "GPT-5.6", Q: "Qwen3"}
+
+
+def tick(c):
+    return c[3].replace(" HIGH", "\nhigh").replace(" high", "\nhigh").replace(" think", "\nthink")
+
+
+def family_axis(ax, cs, xs, labels=None):
+    ax.set_xticks(xs, labels or [tick(c) for c in cs]); ax.tick_params(axis="x", length=0, labelsize=6.3, colors=INK)
+    for fam in (G, P, Q):
+        idx = [x for x, c in zip(xs, cs) if c[0] == fam]
+        if not idx: continue
+        ax.annotate("", xy=(min(idx) - 0.4, -0.33), xytext=(max(idx) + 0.4, -0.33), xycoords=("data", "axes fraction"),
+                    arrowprops=dict(arrowstyle="-", color=INK2, lw=0.6))
+        ax.text(np.mean(idx), -0.42, FAMLAB[fam], transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=7, color=INK)
+
+
+def bars(ax, xs, vals, dx, width, col, lab, lw=0.6, cap=1.3):
+    m_ = np.array([v[0] for v in vals])
+    err = [m_ - np.array([v[1] for v in vals]), np.array([v[2] for v in vals]) - m_]
+    ax.bar(xs + dx, m_, width=width, color=col, label=lab, zorder=2)
+    ax.errorbar(xs + dx, m_, yerr=err, fmt="none", ecolor=INK, elinewidth=lw, capsize=cap, capthick=lw, zorder=3)
+
+
 def capability():
     tasks = [("maze_torus", "Maze"), ("countdown_at", "Countdown"), ("code_nec", "Code")]
-    rows = [("gain", "Gain from the\ncorrect note"), ("follow", "Agreement with\nthe wrong note")]
-    fig, axes = plt.subplots(2, 3, figsize=(6.3, 2.7), sharex=True)
-    md.extend(["# Figure 4: mean over items", "", "| task | family | tier | reasoning setting | gain | agreement |", "|---|---|---|---|---|---|"])
-    off = {G: -0.07, P: 0.0, Q: 0.07}
-    for j, (task, tl) in enumerate(tasks):
-        for fam in (G, P, Q):
-            for which, ls, fc in (("low", "-", None), ("high", (0, (3, 2)), "white")):
-                xs, gs, fs = [], [], []
-                for tier in (0, 1, 2):
-                    c = cfg(fam, tier, 0) if which == "low" else highest(fam, tier)
-                    if c is None: continue
-                    a = c[4]; o, m, w = item(task, a, "K_oracle"), item(task, a, "M0"), item(task, a, "K_wrong", "follow")
-                    if not (o and m and w): continue
-                    g = mean(diff(o, m)); f = mean(w)
-                    xs.append(tier + off[fam]); gs.append(g); fs.append(f)
-                    md.append(f"| {task} | {FAMN[fam]} | {tier} | {c[3]} | {g:+.2f} | {f:.2f} |")
-                for i, ys in enumerate((gs, fs)):
-                    ax = axes[i, j]
-                    if len(xs) > 1: ax.plot(xs, ys, ls=ls, color=COL[fam], lw=1.2, zorder=2)
-                    ax.scatter(xs, ys, s=18, facecolor=fc or COL[fam], edgecolor=COL[fam], lw=1.0, zorder=3)
-        axes[0, j].set_title(tl, fontsize=8.5, color=INK, pad=4)
-    for i, (_, rl) in enumerate(rows):
-        for j in range(3):
-            ax = axes[i, j]; style(ax)
-            ax.set_ylim(-0.05, 1.05); ax.set_yticks([0, 0.5, 1], ["0", ".5", "1"] if j == 0 else ["", "", ""])
-            ax.set_xlim(-0.3, 2.3); ax.set_xticks([0, 1, 2], ["lower tier", "middle tier", "upper tier"])
-        axes[i, 0].set_ylabel(rl, fontsize=8, color=INK)
-    H = [plt.Line2D([], [], color=COL[f], lw=1.2, marker="o", ms=4, label=FAMN[f]) for f in (G, P, Q)]
-    H += [plt.Line2D([], [], color=INK2, lw=1.2, marker="o", ms=4, label="lowest reasoning setting"),
-          plt.Line2D([], [], color=INK2, lw=1.2, ls=(0, (3, 2)), marker="o", ms=4, mfc="white", label="highest reasoning setting")]
-    fig.legend(handles=H, loc="upper center", ncol=5, frameon=False, fontsize=7.5, bbox_to_anchor=(0.54, 1.0),
-               handlelength=2.2, columnspacing=1.4)
-    fig.subplots_adjust(left=0.1, right=0.99, top=0.85, bottom=0.09, hspace=0.2, wspace=0.08)
+    sel = [c for c in CONFIGS if not (c[0] == G and c[2] in (1, 2))]
+    fig, axes = plt.subplots(3, 1, figsize=(6.3, 4.6))
+    md.extend(["# Figure 4: accuracy gain from the correct note and agreement with the wrong note [95% CI]", "",
+               "| task | configuration | gain | agreement |", "|---|---|---|---|"])
+    for ax, (task, tl) in zip(axes, tasks):
+        cs, gs, fs = [], [], []
+        for c in sel:
+            a = c[4]; o, m, w = item(task, a, "K_oracle"), item(task, a, "M0"), item(task, a, "K_wrong", "follow")
+            if not (o and m and w): continue
+            g, f = boot(diff(o, m), task), boot(w, task)
+            cs.append(c); gs.append(g); fs.append(f)
+            md.append(f"| {task} | {FAMN[c[0]]} {c[3]} | {g[0]:+.2f} [{g[1]:+.2f}, {g[2]:+.2f}] | {f[0]:.2f} [{f[1]:.2f}, {f[2]:.2f}] |")
+        xs = np.arange(len(cs))
+        bars(ax, xs, gs, -0.19, 0.36, "#4a90d9", "Accuracy gain from the correct note")
+        bars(ax, xs, fs, 0.19, 0.36, "#e8743b", "Agreement with the wrong note")
+        style(ax); ax.set_ylim(0, 1.05); ax.set_yticks([0, .5, 1], ["0", ".5", "1"]); ax.set_xlim(-0.6, len(cs) - 0.4)
+        ax.set_ylabel(tl, fontsize=8.5, color=INK)
+        family_axis(ax, cs, xs)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.53, 1.0), handlelength=1.2, columnspacing=1.6)
+    fig.subplots_adjust(left=0.07, right=0.995, top=0.95, bottom=0.1, hspace=0.8)
     fig.savefig("figures/capability.pdf"); fig.savefig("figures/capability.png", dpi=300); plt.close(fig)
     md.append("")
 
@@ -161,54 +172,35 @@ def wrong():
     md.append("")
 
 
-# warning figure (column width)
-WLAB = {"actor_s": "Flash-Lite", "actor_m": "Flash", "actor_l": "Pro", "gpt_luna": "luna", "gpt_terra": "terra", "gpt_sol": "sol",
-        "local_4b": "Qwen3 4B", "local_8b": "Qwen3 8B", "local_14b": "Qwen3 14B",
-        "local_4b_think": "Qwen3 4B think", "local_8b_think": "Qwen3 8B think", "local_14b_think": "Qwen3 14B think"}
-FAMP = {G: "Gemini ", P: "GPT-5.6 ", Q: ""}
-
-
+# warning figure (full width)
 def warning():
-    rows, heads, y = [], [], 0
-    md.extend(["# Figure 6: agreement with the wrong note, warning prefix minus default prefix", "",
-               "| task | configuration | prefix | difference [95% CI] |", "|---|---|---|---|"])
-    for task, tl in (("maze_torus", "Maze, rule-required"), ("maze_torus_u", "Maze, control"), ("countdown_at", "Countdown, rule-required")):
-        block = []
+    prefixes = [("default", "default prefix", "#c9c8c1"), ("none", "no warning", "#8fb9ea"), ("strong", "strong warning", "#2a6fc0")]
+    tasks = [("maze_torus", "Maze, rule-required"), ("maze_torus_u", "Maze, control"), ("countdown_at", "Countdown, rule-required")]
+    md.extend(["# Figure 6: agreement with the wrong note by prefix [95% CI], and change from the default prefix", "",
+               "| task | configuration | default | no warning | strong warning | no warning − default | strong warning − default |",
+               "|---|---|---|---|---|---|---|"])
+    fig, axes = plt.subplots(1, 3, figsize=(6.3, 2.15), gridspec_kw=dict(width_ratios=[8, 6, 5]), sharey=True)
+    for ax, (task, tl) in zip(axes, tasks):
+        cs, vals = [], []
         for c in CONFIGS:
             if c[0] == G and c[2]: continue
-            a = c[4]; d = item(task, a, "K_wrong", "follow")
-            n_, s_ = item(task, a, "K_wrong", "follow", "none"), item(task, a, "K_wrong", "follow", "strong")
-            if not (d and n_ and s_): continue
-            ks = set(d) & set(n_) & set(s_); d = {k_: d[k_] for k_ in ks}
-            bs = {}
-            for nm, other in (("no warning", n_), ("strong warning", s_)):
-                bs[nm] = boot(diff(other, d))
-                md.append(f"| {tl} | {FAMN[c[0]]} {c[3]} | {nm} | {bs[nm][0]:+.2f} [{bs[nm][1]:+.2f}, {bs[nm][2]:+.2f}] |")
-            block.append((c[0], FAMP[c[0]] + WLAB.get(a, a), bs))
-        if not block: continue
-        if y: y += 0.4
-        heads.append((tl, y)); y += 1
-        for fam, lab, bs in block:
-            rows.append((y, fam, lab, bs)); y += 1
-    fig, ax = plt.subplots(figsize=(3.03, 3.05))
-    ax.axvspan(-0.10, 0.10, color="#f0efea", zorder=0); ax.axvline(0, color="#8a8a84", lw=0.6, zorder=1)
-    for yy, fam, lab, bs in rows:
-        for nm, dy, fc in (("no warning", -0.17, "white"), ("strong warning", 0.17, COL[fam])):
-            b = bs[nm]
-            ax.plot([b[1], b[2]], [yy + dy, yy + dy], color=COL[fam], lw=0.8, alpha=0.8, zorder=2)
-            ax.scatter([b[0]], [yy + dy], s=11, marker="o" if nm == "no warning" else "s", facecolor=fc, edgecolor=COL[fam], lw=0.8, zorder=3)
-    style(ax, "x"); ax.spines["left"].set_visible(False)
-    ax.set_ylim(y - 0.4, -0.6); ax.set_xlim(-0.36, 0.36)
-    ax.set_yticks([r[0] for r in rows], [r[2] for r in rows]); ax.tick_params(axis="y", length=0, labelsize=7, colors=INK)
-    for tl, yy in heads:
-        ax.text(0.01, yy, tl, transform=blended_transform_factory(fig.transFigure, ax.transData), ha="left", va="center",
-                fontsize=7.5, fontweight="bold", color=INK)
-    ax.set_xticks([-0.3, -0.2, -0.1, 0, 0.1, 0.2, 0.3], ["−.3", "−.2", "−.1", "0", ".1", ".2", ".3"])
-    ax.set_xlabel("Change in agreement with the wrong note", fontsize=8, color=INK)
-    H = [plt.Line2D([], [], marker="o", ls="", ms=4, mfc="white", mec=INK2, mew=0.9, label="no warning"),
-         plt.Line2D([], [], marker="s", ls="", ms=3.6, mfc=INK2, mec=INK2, label="strong warning")]
-    fig.legend(handles=H, loc="upper center", ncol=2, frameon=False, fontsize=7.5, bbox_to_anchor=(0.66, 1.0), columnspacing=1.4)
-    fig.subplots_adjust(left=0.33, right=0.98, top=0.93, bottom=0.11)
+            a = c[4]; ds = [item(task, a, "K_wrong", "follow", p) for p, _, _ in prefixes]
+            if not all(ds): continue
+            ks = set.intersection(*[set(d) for d in ds]); ds = [{k: d[k] for k in ks} for d in ds]
+            bs = [boot(d) for d in ds]; dn, dst = boot(diff(ds[1], ds[0])), boot(diff(ds[2], ds[0]))
+            cs.append(c); vals.append(bs)
+            md.append(f"| {tl} | {FAMN[c[0]]} {c[3]} | " + " | ".join(f"{b[0]:.2f} [{b[1]:.2f}, {b[2]:.2f}]" for b in bs)
+                      + f" | {dn[0]:+.2f} [{dn[1]:+.2f}, {dn[2]:+.2f}] | {dst[0]:+.2f} [{dst[1]:+.2f}, {dst[2]:+.2f}] |")
+        xs = np.arange(len(cs))
+        for j, (_, lab, col) in enumerate(prefixes):
+            bars(ax, xs, [v[j] for v in vals], (j - 1) * 0.27, 0.26, col, lab, lw=0.5, cap=1.0)
+        style(ax); ax.set_ylim(0, 1.05); ax.set_yticks([0, .5, 1], ["0", ".5", "1"]); ax.set_xlim(-0.6, len(cs) - 0.4)
+        ax.set_title(tl, fontsize=8, color=INK, pad=3)
+        family_axis(ax, cs, xs, [tick(c).replace("Flash-Lite", "Flash-\nLite") for c in cs])
+    axes[0].set_ylabel("Agreement with\nthe wrong note", fontsize=7.5, color=INK)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.53, 1.02), handlelength=1.2, columnspacing=1.6)
+    fig.subplots_adjust(left=0.08, right=0.995, top=0.8, bottom=0.3, wspace=0.06)
     fig.savefig("figures/warning.pdf"); fig.savefig("figures/warning.png", dpi=300); plt.close(fig)
     md.append("")
 
