@@ -1,4 +1,4 @@
-"""Model configuration: Gemini on Vertex AI (set VERTEX_PROJECT) and GPT-5.6 through the Codex CLI.
+"""Model configuration: Gemini on Vertex AI (set VERTEX_PROJECT) and GPT-5.6 (see llm.py).
 Local Qwen3 / Llama models served with vLLM are added through LOCAL_BASE_URL and LOCAL_MODELS (see below)."""
 import os
 
@@ -16,8 +16,8 @@ MODELS = {
     "actor_s_med": dict(VERTEX, model="gemini-3.1-flash-lite", thinking_level="MEDIUM", think_extra=8192),
     "actor_s_hi": dict(VERTEX, model="gemini-3.1-flash-lite", thinking_level="HIGH", think_extra=8192),
     "actor_l": dict(VERTEX, model="gemini-3.1-pro-preview", thinking_level="LOW", think_extra=2048),
-    # GPT-5.6 through the Codex CLI (no tools); thinking_level is the reasoning effort
-    **{f"gpt_{t}{'_hi' if e == 'high' else ''}": dict(provider="codex", model=f"gpt-5.6-{t}", thinking_level=e)
+    # GPT-5.6 (responses archived; calling code not included); thinking_level is the reasoning effort
+    **{f"gpt_{t}{'_hi' if e == 'high' else ''}": dict(provider="gpt", model=f"gpt-5.6-{t}", thinking_level=e)
        for t in ("luna", "terra", "sol") for e in ("low", "high")},
 }
 

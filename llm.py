@@ -51,52 +51,17 @@ def _client(cfg):
     return c
 
 
-# GPT-5.6 through the Codex CLI: one turn, no tools
-_CODEX_FLAGS = ["--ephemeral", "--skip-git-repo-check", "--ignore-user-config", "--ignore-rules", "-s", "read-only",
-                "-c", 'web_search="disabled"',   # web search is on by default; 14 early calls used it and were rerun
-                "--json"] + sum([["--disable", f] for f in (
-    "shell_tool", "unified_exec", "apps", "plugins", "remote_plugin", "hooks", "memories", "multi_agent",
-    "browser_use", "browser_use_external", "computer_use", "image_generation", "in_app_browser", "skill_search",
-    "tool_suggest", "goals", "personality")], [])
-
-
-def _codex(cfg, msgs):
-    """Run one isolated `codex exec` turn in an empty directory: no user config, rules, memories or tools."""
-    import subprocess, tempfile
-    prompt = "\n\n".join(m["content"] for m in msgs if m["role"] in ("system", "user"))
-    with tempfile.TemporaryDirectory(prefix="codex_iso_") as d:
-        out = os.path.join(d, "last.txt")
-        cmd = ["codex", "exec", "-C", d, "-m", cfg["model"], "-c", f"model_reasoning_effort={cfg['thinking_level']}",
-               *_CODEX_FLAGS, "-o", out, "-"]
-        p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=1800, cwd=d)
-        usage, kinds, err = None, [], None
-        for line in p.stdout.splitlines():
-            try:
-                e = json.loads(line)
-            except Exception:
-                continue
-            t = e.get("type")
-            if t == "item.completed":
-                kinds.append(e["item"].get("type", ""))
-            elif t == "turn.completed":
-                usage = e.get("usage") or {}
-            elif t in ("error", "turn.failed"):
-                err = str(e)[:500]
-        if usage is None:
-            raise RuntimeError(f"codex failed: {err or p.stderr[-500:]}")
-        text = open(out).read() if os.path.exists(out) else ""
-    tools = [k for k in kinds if k not in ("agent_message", "reasoning")]
-    return dict(text=text, in_tok=usage.get("input_tokens", 0),
-                out_tok=usage.get("output_tokens", 0) + usage.get("reasoning_output_tokens", 0),
-                think_tok=usage.get("reasoning_output_tokens", 0), tool_items=tools)
+# GPT-5.6: the responses used in the paper are archived in runs_*; the calling code is not included.
+def _gpt(cfg, msgs):
+    raise NotImplementedError("GPT-5.6 responses are archived in runs_*; the calling code is not included in this package.")
 
 
 def _call(model_key, messages, temperature, max_tokens, idx):
     cfg = MODELS[model_key]
     p = cfg["provider"]
     msgs = [dict(m) for m in messages]
-    if p == "codex":
-        return _codex(cfg, msgs)
+    if p == "gpt":
+        return _gpt(cfg, msgs)
     c = _client(cfg)
     if p == "vertex":
         from google.genai import types

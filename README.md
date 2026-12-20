@@ -63,7 +63,7 @@ GPT-5.6 solvers: `gpt_luna`, `gpt_terra`, `gpt_sol` (`_hi`: high reasoning effor
 Re-running calls the models and is not needed to check the paper. Model identifiers and settings are in `config.py`.
 
 * **Gemini** (Vertex AI): set `VERTEX_PROJECT` and Application Default Credentials.
-* **GPT-5.6**: called through the Codex CLI (0.146.0) as one non-interactive turn in an empty directory, with tools disabled (`llm.py`, provider `codex`).
+* **GPT-5.6**: each call was one non-interactive turn in an empty directory, with tools and web search disabled. The responses are archived in `runs_*`; the calling code is not included, so `llm.py` raises an error for these models. All tables and figures are computed from the archived responses.
 * **Qwen3 / Llama**: served with vLLM; set `LOCAL_BASE_URL` and `LOCAL_MODELS`, e.g.
   `LOCAL_MODELS="local_8b=Qwen/Qwen3-8B,local_8b_think=Qwen/Qwen3-8B"` (a name ending in `_think` turns thinking on).
 * **Code task**: a conda env `cua` with the packages of CodeUpdateArena; `cua_harness.py` runs the hidden unit tests with the update installed.
