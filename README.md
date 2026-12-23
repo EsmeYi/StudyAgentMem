@@ -16,7 +16,7 @@ bash reproduce.sh
 
 | Paper element | Script | Output |
 |---|---|---|
-| Per-configuration tables (App. C, Tables 5–10), ALFWorld table (App. D, Table 11), numbers quoted in the text; Tables 1 and 2 take their values from Tables 5–11 | `paper_tables.py` | `paper/gen/tab_perconfig.tex`, `paper/gen/tab_alf.tex`, `paper_tables.md` |
+| Per-configuration tables (App. C, Tables 5–10), ALFWorld table (App. D, Table 11), numbers quoted in the text, including agreement with the second wrong rules (Section 3.2 and the appendix paragraph "Second wrong rules"); Tables 1 and 2 take their values from Tables 5–11 | `paper_tables.py` | `paper/gen/tab_perconfig.tex`, `paper/gen/tab_alf.tex`, `paper_tables.md` |
 | Figure 2 | `plot_override.py` | `figures/override.pdf`, `override.md` |
 | Figures 3–6 | `plot_figures.py` | `figures/wrong_note.pdf`, `capability.pdf`, `hint.pdf`, `warning.pdf`, `figures.md` |
 | Item-level comparisons in Section 3; strong warning versus no warning (App. K, Table 13) | `item_comparisons.py` | `item_comparisons.md` |

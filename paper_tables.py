@@ -99,6 +99,14 @@ for task in ("maze_torus", "maze_torus_u", "countdown_at"):
         if all(v is None for v in vals[1:]): continue
         ns = {len(v) for v in vals[1:] if v}
         md.append(f"| {task} | {label(c)} | " + " | ".join("--" if v is None else f2(mean(v)) for v in vals) + f" | {sorted(ns)} |")
+# second wrong rules
+md += ["", "## Second wrong rules on rule-required sets: agreement with the second wrong rule (Maze: two steps per wrap; Countdown: a@b = ab - b), K_wrong2 vs correct note", ""]
+for task in ("maze_torus", "countdown_at"):
+    for c in CONFIGS:
+        w = item(task, c[4], "K_wrong2", "follow2")
+        if not w: continue
+        o = item(task, c[4], "K_oracle", "follow2")
+        md.append(f"- {task}, {label(c)}: accuracy {int(round(sum(item(task, c[4], 'K_wrong2').values())))}/{len(w)}, agreement {int(round(sum(w.values())))}/{len(w)}; with the correct note {mean(o):.0%}")
 # induced notes
 md += ["", "## Induced notes (accuracy): K_induced (Flash-Lite author) / K_induced_L (Pro author)", ""]
 for task in ("maze_torus", "countdown_at"):

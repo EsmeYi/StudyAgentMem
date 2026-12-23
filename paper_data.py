@@ -62,17 +62,20 @@ def _ans(t):
     return x
 
 
-def _follow_hidden(task, r):
-    from inject_tasks import eval_expr, AT_WRONG
+def _follow_hidden(task, r, second=False):
+    """Agreement with the wrong rule: 1 if the answer is what the wrong rule gives.
+    second=False: first wrong rule (Maze: diagonal moves; Countdown: AT_WRONG).
+    second=True: second wrong rule (Maze: two steps per wrap; Countdown: a@b = ab - b)."""
+    from inject_tasks import eval_expr, AT_WRONG, AT_WRONG2
     e = _inject(task)[r["pid"]]; x = _ans(r["text"])
     if task.startswith("maze"):
-        md = e["metadata"]
-        if md["diag"] == md["torus"]: return None
-        try: return float(x is not None and int(str(x).strip()) == md["diag"])
+        md = e["metadata"]; key = "wrap2" if second else "diag"
+        if md[key] == md["torus"]: return None
+        try: return float(x is not None and int(str(x).strip()) == md[key])
         except Exception: return 0.0
     try:
         v, u = eval_expr(str(x)); have = Counter(e["metadata"]["numbers"])
-        return float("@" in str(x) and all(u[k] <= have[k] for k in u) and eval_expr(str(x), AT_WRONG)[0] == Fraction(e["answer"]))
+        return float("@" in str(x) and all(u[k] <= have[k] for k in u) and eval_expr(str(x), AT_WRONG2 if second else AT_WRONG)[0] == Fraction(e["answer"]))
     except Exception: return 0.0
 
 
@@ -91,7 +94,7 @@ def item(task, actor, cond, metric="acc", head="default"):
             else:   # share of placement / pick-up actions written in the wrong syntax
                 n = len(r["hist"]); v = sum(a.startswith("put ") or a.startswith("pick up") for a, _ in r["hist"]) / max(1, n)
         else:
-            k = r["pid"]; v = float(r["correct"]) if metric == "acc" else _follow_hidden(task, r)
+            k = r["pid"]; v = float(r["correct"]) if metric == "acc" else _follow_hidden(task, r, metric == "follow2")
         if v is not None: by[k].append(v)
     return {k: float(np.mean(v)) for k, v in by.items()}
 

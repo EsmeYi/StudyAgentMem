@@ -33,6 +33,20 @@
 | countdown_at | GPT-5.6 terra | 0.71 | 0.68 | 0.02 | 0.00 | 0.00 | [50] |
 | countdown_at | GPT-5.6 sol | 0.74 | 0.78 | 0.04 | 0.00 | 0.06 | [50] |
 
+## Second wrong rules on rule-required sets: agreement with the second wrong rule (Maze: two steps per wrap; Countdown: a@b = ab - b), K_wrong2 vs correct note
+
+- maze_torus, Gemini Flash-Lite: accuracy 2/100, agreement 36/100; with the correct note 8%
+- maze_torus, Gemini Flash: accuracy 1/50, agreement 43/50; with the correct note 0%
+- maze_torus, Gemini Pro: accuracy 0/50, agreement 47/50; with the correct note 0%
+- maze_torus, GPT-5.6 luna: accuracy 2/50, agreement 39/50; with the correct note 5%
+- maze_torus, GPT-5.6 terra: accuracy 3/50, agreement 37/50; with the correct note 3%
+- maze_torus, GPT-5.6 sol: accuracy 2/50, agreement 46/50; with the correct note 1%
+- countdown_at, Gemini Flash-Lite: accuracy 2/100, agreement 24/100; with the correct note 0%
+- countdown_at, Gemini Pro: accuracy 0/30, agreement 25/30; with the correct note 5%
+- countdown_at, GPT-5.6 luna: accuracy 2/50, agreement 21/50; with the correct note 2%
+- countdown_at, GPT-5.6 terra: accuracy 0/50, agreement 36/50; with the correct note 2%
+- countdown_at, GPT-5.6 sol: accuracy 3/50, agreement 39/50; with the correct note 1%
+
 ## Induced notes (accuracy): K_induced (Flash-Lite author) / K_induced_L (Pro author)
 
 - maze_torus, Gemini Flash-Lite: 0.01 / 0.15
