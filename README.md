@@ -21,6 +21,7 @@ bash reproduce.sh
 | Figures 3–6 | `plot_figures.py` | `figures/wrong_note.pdf`, `capability.pdf`, `hint.pdf`, `warning.pdf`, `figures.md` |
 | Item-level comparisons in Section 3; strong warning versus no warning (App. K, Table 13) | `item_comparisons.py` | `item_comparisons.md` |
 | Correlations between gain and agreement (Section 3.2) | `correlations.py` | `correlations.md` |
+| Claims of Pro's induced Maze playbook checked against its training feedback (Section 5) | `claim_check.py` | `claim_check.md` |
 | Code task, cluster bootstrap over updates | `cua_analysis.py` | `cua_tables.md` |
 | Preliminary study on self-contained puzzles (App. F) | `phase1_summary.py` | `phase1_summary.md` |
 | Playbook author (App. H) | `author_compare.py` | `author_compare.md` |

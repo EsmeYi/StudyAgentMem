@@ -12,4 +12,5 @@ python cua_analysis.py > /dev/null
 python phase1_summary.py > /dev/null
 python author_compare.py > author_compare.md
 python hidden_rule_summary.py > /dev/null
+python claim_check.py > /dev/null
 echo "Done: see paper/gen/, figures/ and the *.md files."
