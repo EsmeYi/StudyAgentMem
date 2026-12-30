@@ -16,16 +16,16 @@ bash reproduce.sh
 
 | Paper element | Script | Output |
 |---|---|---|
-| Per-configuration tables (App. C, Tables 5–10), ALFWorld table (App. D, Table 11), numbers quoted in the text, including agreement with the second wrong rules (Section 3.2 and the appendix paragraph "Second wrong rules"); Tables 1 and 2 take their values from Tables 5–11 | `paper_tables.py` | `paper/gen/tab_perconfig.tex`, `paper/gen/tab_alf.tex`, `paper_tables.md` |
+| Per-configuration tables (App. C, Tables 5–10), ALFWorld table (App. E, Table 11), numbers quoted in the text, including agreement with the second wrong rules (Section 3.2 and the appendix paragraph "Second wrong rules"); Tables 1 and 2 take their values from Tables 5–11 | `paper_tables.py` | `paper/gen/tab_perconfig.tex`, `paper/gen/tab_alf.tex`, `paper_tables.md` |
 | Figure 2 | `plot_override.py` | `figures/override.pdf`, `override.md` |
 | Figures 3–6 | `plot_figures.py` | `figures/wrong_note.pdf`, `capability.pdf`, `hint.pdf`, `warning.pdf`, `figures.md` |
-| Item-level comparisons in Section 3; strong warning versus no warning (App. K, Table 13) | `item_comparisons.py` | `item_comparisons.md` |
+| Item-level comparisons in Section 3; strong warning versus no warning (App. K, Table 14) | `item_comparisons.py` | `item_comparisons.md` |
 | Correlations between gain and agreement (Section 3.2) | `correlations.py` | `correlations.md` |
 | Claims of Pro's induced Maze playbook checked against its training feedback (Section 5) | `claim_check.py` | `claim_check.md` |
-| Verify-first policy replayed on archived Countdown answers (Section 5) | `verify_first.py` | `verify_first.md` |
+| Verify-first policy replayed on archived Countdown answers (Section 5, App. M) | `verify_first.py` | `verify_first.md` |
 | Code task, cluster bootstrap over updates | `cua_analysis.py` | `cua_tables.md` |
-| Preliminary study on self-contained puzzles (App. F) | `phase1_summary.py` | `phase1_summary.md` |
-| Playbook author (App. H) | `author_compare.py` | `author_compare.md` |
+| Preliminary study on self-contained puzzles (App. G) | `phase1_summary.py` | `phase1_summary.md` |
+| Playbook author (App. I) | `author_compare.py` | `author_compare.md` |
 | Hidden-rule tasks per configuration, Gemini, Qwen3 and Llama 3.1 8B (App. J) | `hidden_rule_summary.py` | `hidden_rule_gemini.md`, `hidden_rule_qwen.md`, `hidden_rule_llama.md` |
 
 `paper_data.py` loads the per-item results used by the tables and figures.
@@ -38,7 +38,7 @@ data/codeupdatearena/      CodeUpdateArena items (MIT licence)
 data/cua_ids_*.json        code items of the screen-failed and screen-passed sets (screened with Gemini 3.1 Pro)
 mem/playbooks/             notes: correct, vague, wrong and induced notes, preliminary-study playbooks
 mem/alfworld/              ALFWorld expert playbooks (correct and wrong syntax)
-mem/pools/                 worked-example pools for the retrieval comparison (App. G)
+mem/pools/                 worked-example pools for the retrieval comparison (App. H)
 runs_mem_inject*/          hidden-rule tasks, Gemini (default prefix); _u = control set;
                            _think = Gemini thinking levels; _m12 = task/memory conflict and second wrong rule;
                            _ind = induced notes; _head_none / _head_strong = prefix without / with a strong warning
@@ -47,7 +47,7 @@ runs_mem_inject_qwen/, runs_mem_qwen_head_*/   same, Qwen3 4B / 8B / 14B (thinki
 runs_mem_inject_llama_rp/  Llama 3.1 8B with repetition penalty 1.1 (App. J)
 runs_cua/                  code task, all families
 runs_alfworld/             ALFWorld episodes
-runs_mem, runs_mem_*/      preliminary study on self-contained puzzles (App. F, G, H)
+runs_mem, runs_mem_*/      preliminary study on self-contained puzzles (App. G, H, I)
 ```
 
 Each `.jsonl` file holds one sample per line with the item id, condition, sample index, correctness,

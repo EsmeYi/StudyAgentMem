@@ -1,4 +1,4 @@
-"""Preliminary study on self-contained puzzles (Appendix F), summary of all cells (no API calls).
+"""Preliminary study on self-contained puzzles (Appendix G), summary of all cells (no API calls).
 Per cell: unaided pass rate (samples 3-5 of M0 as the baseline), paired difference of each condition from it,
 permutation p with Holm adjustment, and no-answer rate. Writes phase1_summary.md."""
 import json

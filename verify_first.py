@@ -1,4 +1,4 @@
-"""Replay of archived Countdown answers under a verify-first policy (Section 5): keep the unaided answer if it uses no @,
+"""Replay of archived Countdown answers under a verify-first policy (Section 5, Appendix M): keep the unaided answer if it uses no @,
 respects the number-use rule and reaches the target under ordinary arithmetic; otherwise use the answer given with the note.
 The check needs neither the definition of @ nor the note. One archived response per item and condition (the first).
 Writes verify_first.md."""
